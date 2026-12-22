@@ -2,24 +2,22 @@ import { useState } from "react";
 
 function Product(props){
     let [quantity, setQuantity] = useState(1);
-    let [amount, setAmount] = useState(quantity*props.price);
+    let amount = quantity*props.price;
 
     return <>
         <h2>{props.name}</h2>
-        <div>상품 가격: {props.price}원</div>
+        <div>상품 가격: {props.price.toLocaleString()}원</div>
         <br />
         <div>
             <button onClick={() => {
                 quantity > 0 ? setQuantity(--quantity) : null;
-                setAmount(quantity*props.price);
             }}>-</button>
             {quantity}개
             <button onClick={() => {
                 setQuantity(++quantity);
-                setAmount(quantity*props.price);
             }}>+</button>
         </div>
-        <h3>총 가격: {amount}원</h3>
+        <h3>총 가격: {amount.toLocaleString()}원</h3>
     </>
 }
 
