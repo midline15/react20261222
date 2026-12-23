@@ -122,13 +122,13 @@ router.delete('/:empNo', async (req, res) => {
 });
 
 router.post('/', async (req, res) => {
-  const { empNo, eName, job, sal, dept } = req.body;
+  const { empNo, eName, job, sal, deptNo } = req.body;
 
   try {
     await connection.execute(
       `INSERT INTO emp (empNo, eName, job, sal, deptno) 
-      VALUES(:empNo, :eName, :job, :sal, :dept)`,
-      [empNo, eName, job, sal, dept],
+      VALUES(:empNo, :eName, :job, :sal, :deptNo)`,
+      [empNo, eName, job, sal, deptNo],
       { autoCommit: true }
     );
     res.json({
@@ -146,7 +146,7 @@ router.post('/', async (req, res) => {
 
 router.put('/:empNo', async (req, res) => {
   const { empNo } = req.params;
-  const { eName, job, sal, dept } = req.body;
+  const { eName, job, sal, deptNo } = req.body;
 
   try {
     await connection.execute(
@@ -154,10 +154,10 @@ router.put('/:empNo', async (req, res) => {
         ename = :ename,
         job = :job,
         sal =  :sal,
-        deptno =  :dept
+        deptno =  :deptNo
         WHERE empNo = :empNo`,
       
-      [eName, job, sal, dept, empNo],
+      [eName, job, sal, deptNo, empNo],
       { autoCommit: true }
     );
     res.json({

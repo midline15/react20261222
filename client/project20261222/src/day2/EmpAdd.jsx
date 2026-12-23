@@ -5,14 +5,13 @@ export default function EmpAdd() {
 
     const navigate = useNavigate();
     const isAdd = useRef(true);
-    const empno = useParams().empNo;
 
     const [jobList, setJobList] = useState([]);
     const [job, setJob] = useState("");
-    const [empNo, setEmpNo] = useState("");
+    const [empNo, setEmpNo] = useState(String(useParams().empNo));
     const [eName, setEName] = useState("");
     const [sal, setSal] = useState("");
-    const [dept, setDept] = useState("");
+    const [deptNo, setDeptNo] = useState("");
     const getJobList = () => {
         fetch(`http://localhost:3000/emp/job-list`)
             .then(res => res.json())
@@ -21,15 +20,14 @@ export default function EmpAdd() {
             })
     }
     const getUser = () => {
-        fetch(`http://localhost:3000/emp/${empno}`)
+        fetch(`http://localhost:3000/emp/${empNo}`)
             .then(res => res.json())
             .then(data => {
                 console.log(data);
-                setEmpNo(String(data.info.EMPNO));
                 setEName(data.info.ENAME);
                 setSal(data.info.SAL);
                 setJob(data.info.JOB);
-                setDept(data.info.DEPTNO);
+                setDeptNo(data.info.DEPTNO);
                 isAdd.current = false;
             })
     }
@@ -74,24 +72,24 @@ export default function EmpAdd() {
             부서 :
             <label><input
                 type="radio"
-                name="dept"
+                name="deptNo"
                 value={10}
-                checked={dept == 10}
-                onChange={e => setDept(e.target.value)}
+                checked={deptNo == 10}
+                onChange={e => setDeptNo(e.target.value)}
             /> ACCOUNTING</label>
             <label><input
                 type="radio"
-                name="dept"
+                name="deptNo"
                 value={20}
-                checked={dept == 20}
-                onChange={e => setDept(e.target.value)}
+                checked={deptNo == 20}
+                onChange={e => setDeptNo(e.target.value)}
             /> RESEARCH</label>
             <label><input
                 type="radio"
-                name="dept"
+                name="deptNo"
                 value={30}
-                checked={dept == 30}
-                onChange={e => setDept(e.target.value)}
+                checked={deptNo == 30}
+                onChange={e => setDeptNo(e.target.value)}
             /> SALES</label>
         </div>
         {isAdd.current
@@ -106,7 +104,7 @@ export default function EmpAdd() {
                         eName,
                         job,
                         sal,
-                        dept
+                        deptNo
                     })
                 })
                     .then(res => res.json())
@@ -125,7 +123,7 @@ export default function EmpAdd() {
                         eName,
                         job,
                         sal,
-                        dept
+                        deptNo
                     })
                 })
                     .then(res => res.json())
