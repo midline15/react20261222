@@ -3,6 +3,8 @@ const cors = require('cors');
 const path = require('path');
 const db = require('./db');
 
+const empRouter = require('./routes/emp');
+
 
 const app = express();
 app.use(cors());
@@ -23,9 +25,9 @@ app.get('/', (req, res) => {
 async function startServer(){
     await db.init();
     connection = await db.getConnection();
-    // studentApiRouter.setConnection(connection);
+    empRouter.setConnection(connection);
 
-    // app.use('/student', studentPageRouter);
+    app.use('/emp', empRouter);
 
 
     app.listen(3000, () => {
