@@ -4,6 +4,8 @@ const path = require('path');
 const db = require('./db');
 
 const empRouter = require('./routes/emp');
+const userRouter = require('./routes/user');
+const stuRouter = require('./routes/stu');
 
 
 const app = express();
@@ -26,8 +28,12 @@ async function startServer(){
     await db.init();
     connection = await db.getConnection();
     empRouter.setConnection(connection);
+    userRouter.setConnection(connection);
+    stuRouter.setConnection(connection);
 
     app.use('/emp', empRouter);
+    app.use('/user', userRouter);
+    app.use('/stu', stuRouter);
 
 
     app.listen(3000, () => {
